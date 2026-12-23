@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{log-error of $\hat\sigma_i^2$} & \multicolumn{3}{c}{ERR of TPFN-H with} & ERR of WLS\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}\cmidrule(l){10-10}
+Case & local & pooled & altern. & indirect & cross-cov. & specified & local & pooled & pooled\\
+\midrule
+HEN, $m=1$ & 0.222 & 0.176 & 0.199 & 4.243 & 0.479 & 0.687 & 0.741 & 0.702 & 0.828\\
+HEN, $m=3$ & 0.531 & 0.493 & 0.390 & 1.566 & 1.825 & 0.787 & 1.093 & 0.977 & 0.948\\
+E2, Gaussian & 0.229 & 0.174 & 0.174 & 0.159 & 0.676 & 0.499 & 0.555 & 0.538 & 0.531\\
+E2, contaminated & 0.818 & 0.685 & 0.685 & 2.375 & 2.420 & 0.415 & 0.939 & 0.397 & 0.552\\
+\bottomrule
+\end{tabular}

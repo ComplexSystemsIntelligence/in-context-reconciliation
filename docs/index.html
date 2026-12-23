@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-context data reconciliation</title>
+<meta name="description" content="Correct noisy plant measurements and find faulty sensors with a pretrained tabular network. Code, data and interactive results.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the results</a>
+<header class="top">
+  <a class="name" href="#main">In-context reconciliation</a>
+  <nav aria-label="Sections">
+    <a href="#accuracy">Accuracy</a><a href="#faults">Faulty sensors</a><a href="#joint">Joint model</a><a href="#reproduce">Reproduce</a>
+    <a href="https://github.com/ComplexSystemsIntelligence/in-context-reconciliation">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="lead">
+    <h1>Correct plant measurements with a network you never train</h1>
+    <p>Flow meters and thermometers disagree with each other and with the balances. A pretrained tabular network reads the plant history as context and says what each sensor should show, given all the others. That is enough to correct the readings.</p>
+    <p class="how">Drag the reading. The history comes from a heater with constant duty. The network was given the 300 grey points and nothing else.</p>
+    <dl id="readout" aria-live="polite"></dl>
+  </div>
+  <figure>
+    <svg id="demo" viewBox="0 0 620 520" role="group" aria-label="Interactive chart of flow against outlet temperature with a movable reading"></svg>
+    <figcaption class="keys">
+      <span><i class="dot meas"></i>reading</span><span><i class="dot net"></i>corrected by the network</span><span><i class="dot bal"></i>then moved onto the balance</span><span><i class="dash"></i>what the network predicts</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="network">
+  <h2>The test plant</h2>
+  <div class="split">
+    <p>The study uses a published heat-exchanger network with 16 sensors and 17 balance equations. Six sensors are not checked by any balance, so classical methods can neither correct them nor notice when they fail. The operating range is widened step by step, from nearly linear behaviour to one where the curvature exceeds the measurement noise.</p>
+    <div class="wide" tabindex="0"><img src="assets/network.svg" alt="Heat-exchanger network: stream A is heated in four exchangers by streams B, C and D. Ten measurements are redundant and six are not." width="572" height="300"></div>
+  </div>
+</section>
+
+<section id="accuracy">
+  <h2>How much error is left after correction</h2>
+  <p>The value 1 is the raw reading. Below 1 the correction helps, above 1 it does harm. Each point is the median of 20 simulated plants, and the band covers the middle half of them.</p>
+  <div id="recon" class="three"></div>
+  <div class="legend" id="reconLegend"></div>
+  <p class="take">If only the mass balances are known, the network does as well as the classical method does with every balance. With no balance at all, linear methods make the readings worse over the widest range. A Gaussian process fitted to the plant closes much of that gap, and the pretrained network is still ahead of it.</p>
+  <details><summary>Show the numbers</summary><div class="scroll" id="reconTable"></div><p><a href="csv/reconciliation.csv">Download reconciliation.csv</a></p></details>
+</section>
+
+<section id="faults">
+  <h2>Finding faulty sensors</h2>
+  <p>One sensor is off by ten times its normal error. The balance-based test cannot see the six unchecked sensors at all. A test that compares each sensor with what the others predict can. With a linear fit its false alarms rise as the range widens. With the network they stay near the intended five per cent.</p>
+  <div class="two">
+    <figure><h3>Faults detected on sensors no balance checks</h3><svg id="nonred" viewBox="0 0 480 300" role="img" aria-label="Detection rate on unchecked sensors"></svg></figure>
+    <figure><h3>False alarms (dashed line: intended rate)</h3><svg id="alarm" viewBox="0 0 480 300" role="img" aria-label="False alarm rate"></svg></figure>
+  </div>
+  <div class="legend" id="faultLegend"></div>
+  <details><summary>Show the numbers</summary><div class="scroll" id="faultTable"></div><p><a href="csv/gross_errors.csv">Download gross_errors.csv</a></p></details>
+</section>
+
+<section id="joint">
+  <h2>Is one sensor at a time enough?</h2>
+  <p>The method asks the network about one sensor at a time. The alternative is to build one joint model of all 16 sensors from the same network. The chart shows the difference in remaining error between the two, with 95% confidence intervals. The shaded strip marks one per cent of the raw error.</p>
+  <figure class="wide" tabindex="0"><svg id="jointChart" viewBox="0 0 900 330" role="img" aria-label="Difference between one-sensor-at-a-time and joint model"></svg></figure>
+  <p class="take" id="jointTake"></p>
+  <details><summary>Show the numbers</summary><div class="scroll" id="jointTable"></div><p><a href="csv/joint_law.csv">Download joint_law.csv</a></p></details>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce the results</h2>
+  <div class="split">
+    <div>
+      <p>The repository stores the result of every single run, so the tables and charts can be rebuilt in about a minute without a GPU. Delete the stored runs to compute them again with the network.</p>
+      <ul class="plain">
+        <li><a href="https://github.com/ComplexSystemsIntelligence/in-context-reconciliation">Source code and documentation</a></li>
+        <li><a href="https://github.com/ComplexSystemsIntelligence/in-context-reconciliation/tree/main/data">Results of the individual runs</a></li>
+        <li><a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/in-context-reconciliation/blob/main/notebooks/experiments.ipynb">Notebook in Google Colab</a></li>
+      </ul>
+    </div>
+    <pre tabindex="0"><code>git clone https://github.com/ComplexSystemsIntelligence/in-context-reconciliation
+cd in-context-reconciliation
+pip install -e .
+python reproduce.py</code></pre>
+  </div>
+</section>
+</main>
+<footer>
+  <p>János Abonyi, HUN-REN–PE Complex Systems Research Group, University of Pannonia. Code under the MIT licence, data under CC BY 4.0.</p>
+  <p>Supported by the National Research, Development and Innovation Office (NKFIH) of Hungary, grant ADVANCED_26 – 157695.</p>
+</footer>
+<div id="tip" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

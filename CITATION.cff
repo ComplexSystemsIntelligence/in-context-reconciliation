@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite this repository."
+title: "In-context reconciliation: code, stored runs and results"
+type: software
+authors:
+  - family-names: Abonyi
+    given-names: János
+    email: janos@abonyilab.com
+    affiliation: "HUN-REN–PE Complex Systems Research Group, University of Pannonia"
+version: 1.0.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/in-context-reconciliation"
+url: "https://complexsystemsintelligence.github.io/in-context-reconciliation/"
+keywords: [data reconciliation, gross error detection, tabular foundation models, TabPFN, process monitoring]
