@@ -11,7 +11,7 @@ Each file holds one JSON record per run. `spec` describes the system, the noise 
 | `runs_kumo-large.jsonl.gz` | 40 | Kumo Tabular, large |
 | `runs_tabiclv2.jsonl.gz` | 270 | TabICLv2 |
 | `runs_nonlinear.jsonl.gz` | 240 | Quadratic ridge regression and Gaussian process |
-| `runs_joint.jsonl.gz` | up to 10 per case | EpICL, one sensor at a time and as an explicit joint model |
+| `runs_joint.jsonl.gz` | 20 | EpICL, one sensor at a time and as an explicit joint model |
 | `heater_demo.json` | | Conditional medians and scales of the two-sensor heater on the results page |
 
 `python -c "import runstore; print(runstore.read('runs_joint')[0])"` shows one record after `pip install -e .`.

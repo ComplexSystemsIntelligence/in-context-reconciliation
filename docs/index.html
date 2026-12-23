@@ -64,7 +64,7 @@
 
 <section id="joint">
   <h2>Is one sensor at a time enough?</h2>
-  <p>The method asks the network about one sensor at a time. The alternative is to build one joint model of all 16 sensors from the same network. The chart shows the difference in remaining error between the two, with 95% confidence intervals. The shaded strip marks one per cent of the raw error.</p>
+  <p>The method asks the network about one sensor at a time. The alternative is to build one joint model of all 16 sensors from the same network. The chart shows the difference in remaining error between the two, with 95% confidence intervals. The shaded strip marks one per cent of the raw error. The long bars for the triple range come from a single run, in which the joint model depended strongly on the order of the sensors.</p>
   <figure class="wide" tabindex="0"><svg id="jointChart" viewBox="0 0 900 330" role="img" aria-label="Difference between one-sensor-at-a-time and joint model"></svg></figure>
   <p class="take" id="jointTake"></p>
   <details><summary>Show the numbers</summary><div class="scroll" id="jointTable"></div><p><a href="csv/joint_law.csv">Download joint_law.csv</a></p></details>
